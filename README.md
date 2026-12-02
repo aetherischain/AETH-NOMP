@@ -168,17 +168,29 @@ ports below are source defaults and can be overridden in daemon configuration:
 | Regtest | `35715` | `35714` | `63ea2506` |
 
 Aetheris serializes a timestamp for version-1 transactions and always serializes the block
-signature vector. NOMP's `reward: "POS"` enables those wire-format fields; it does not make
-the pool mine proof-of-stake blocks. Aetheris uses Scrypt for proof-of-work but switches the
-block ID to SHA256d for header versions above 6. The included stratum patch adjusts only that
-block ID/daemon lookup for versions 7 and above.
+signature vector. NOMP's legacy `coin.reward: "POS"` value is a chain-compatibility flag,
+despite its name: it tells NOMP to serialize those required fields and encode the PoW
+coinbase output using the configured pool address's key. It does not select PoS mining,
+create stakes, or pay staking rewards. `"algorithm": "scrypt"` still selects PoW share
+hashing; staking is controlled by the daemon/wallet. The pool reward address and miner
+payout behavior are configured separately in the pool and payment-processing settings.
+Aetheris uses Scrypt for proof-of-work but switches the block ID to SHA256d for header
+versions above 6. The included stratum patch adjusts only that block ID/daemon lookup for
+versions 7 and above.
 
 ### Troubleshooting: startup reports `Detected Reward Type: POW`
 
-For Aetheris the loaded coin profile should specify `"reward": "POS"`,
-`"txMessages": false`, and `"blockHashSha256dVersion": 7`. `POS` selects Aetheris's required
-coinbase timestamp and block-signature serialization; it does not ask NOMP to mine PoS blocks.
-The startup line should then say `Detected Reward Type: POS`.
+For Aetheris the loaded coin profile should specify `"algorithm": "scrypt"`,
+`"reward": "POS"`, `"txMessages": false`, and `"blockHashSha256dVersion": 7`. The
+`"reward": "POS"` value is only NOMP's legacy serialization/coinbase-encoding flag; it does
+not change mining from PoW to PoS or send PoS staking rewards to a wallet. The Scrypt
+algorithm still validates PoW shares; staking is wallet/daemon behavior. Miner payouts are
+controlled separately by the pool/payment configuration. The startup line should then say
+`Detected Reward Type: POS`.
+
+Do not set `reward` to `"POW"` as a way to choose PoW mining. That omits Aetheris's required
+version-1 coinbase timestamp and block-signature vector, and the unpatched legacy stratum code
+also stops using its Scrypt block-hash path for this profile.
 
 When `reward` is unset, this NOMP fork auto-detects POS only if its configured daemon's
 `getdifficulty` response is an object containing `proof-of-stake`; otherwise it selects POW.
