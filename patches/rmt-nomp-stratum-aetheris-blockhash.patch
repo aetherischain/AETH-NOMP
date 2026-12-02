@@ -1,0 +1,9 @@
+diff --git a/lib/jobManager.js b/lib/jobManager.js
+--- a/lib/jobManager.js
++++ b/lib/jobManager.js
+@@ -236,2 +236,5 @@
+             }
++            if (typeof options.coin.blockHashSha256dVersion === 'number' &&
++                job.rpcData.version >= options.coin.blockHashSha256dVersion)
++                blockHash = util.reverseBuffer(util.sha256d(headerBuffer)).toString('hex');
+         }

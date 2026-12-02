@@ -1,0 +1,10 @@
+{
+  "name": "Aetheris",
+  "symbol": "AETH",
+  "algorithm": "scrypt",
+  "reward": "POS",
+  "txMessages": false,
+  "blockHashSha256dVersion": 7,
+  "peerMagic": "63ea25b9",
+  "peerMagicTestnet": "b27204e6"
+}

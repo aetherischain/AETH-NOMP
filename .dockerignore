@@ -1,0 +1,7 @@
+.git
+.github
+.env
+config.json
+node_modules
+pool_configs/*.json
+!pool_configs/aetheris.example.json
