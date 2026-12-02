@@ -173,6 +173,29 @@ the pool mine proof-of-stake blocks. Aetheris uses Scrypt for proof-of-work but 
 block ID to SHA256d for header versions above 6. The included stratum patch adjusts only that
 block ID/daemon lookup for versions 7 and above.
 
+### Troubleshooting: startup reports `Detected Reward Type: POW`
+
+For Aetheris the loaded coin profile should specify `"reward": "POS"`,
+`"txMessages": false`, and `"blockHashSha256dVersion": 7`. `POS` selects Aetheris's required
+coinbase timestamp and block-signature serialization; it does not ask NOMP to mine PoS blocks.
+The startup line should then say `Detected Reward Type: POS`.
+
+When `reward` is unset, this NOMP fork auto-detects POS only if its configured daemon's
+`getdifficulty` response is an object containing `proof-of-stake`; otherwise it selects POW.
+If the daemon's `getdifficulty` output is that PoW/PoS object but startup still reports POW,
+check that the active pool config points to `aetheris.json`, inspect the mounted
+`/opt/config/coins/aetheris.json` for an explicit `"reward": "POW"` or missing fields, and
+confirm NOMP is querying the same daemon/network. The image's init command copies defaults
+only when files are absent, so it does not update an existing mounted coin profile; merge
+these fields into that file manually, then restart NOMP. If it still reports POW, compare the
+live daemon's `getdifficulty` response with the pool's actual daemon endpoint and retain the
+startup lines for diagnosis.
+
+The SHA256d compatibility patch is a separate requirement for version-7-and-later block ID
+lookups; a POS startup line does not confirm the patch is installed or prove a block was
+accepted. Check the daemon's submission result and query the correct block ID as described
+above.
+
 This is a source-based compatibility fix, not a confirmed live resolution. Verify block
 submission and active-chain status with the daemon; if a candidate is still rejected, retain
 the template version and raw `submitblock` response/error for diagnosis.
