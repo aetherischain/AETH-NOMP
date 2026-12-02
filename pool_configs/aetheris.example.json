@@ -1,0 +1,30 @@
+{
+  "enabled": false,
+  "coin": "aetheris.json",
+  "address": "REPLACE_WITH_YOUR_POOL_WALLET_ADDRESS",
+  "rewardRecipients": {},
+  "paymentProcessing": {
+    "enabled": false,
+    "daemon": {
+      "host": "REPLACE_WITH_DAEMON_HOST",
+      "port": 25197,
+      "user": "SET_LOCALLY",
+      "password": "SET_LOCALLY"
+    }
+  },
+  "ports": {},
+  "daemons": [
+    {
+      "host": "REPLACE_WITH_DAEMON_HOST",
+      "port": 25197,
+      "user": "SET_LOCALLY",
+      "password": "SET_LOCALLY"
+    }
+  ],
+  "p2p": {
+    "enabled": false,
+    "host": "REPLACE_WITH_DAEMON_HOST",
+    "port": 25198,
+    "disableTransactions": true
+  }
+}
