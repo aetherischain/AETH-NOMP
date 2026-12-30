@@ -1,0 +1,4 @@
+/config.json
+.env
+pool_configs/*.json
+!pool_configs/aetheris.example.json
